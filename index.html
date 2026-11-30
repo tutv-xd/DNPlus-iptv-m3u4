@@ -189,15 +189,18 @@
                 <!-- Enlace M3U Generado con Usuario y Contraseña -->
                 <div class="bg-[#080612] border border-fuchsia-500/35 rounded-2xl p-3 flex flex-col gap-2">
                     <div class="flex items-center justify-between">
-                        <span class="text-[10px] font-black text-fuchsia-300 uppercase">Enlace M3U Plus Generado</span>
+                        <span class="text-[10px] font-black text-fuchsia-300 uppercase">Enlace Corto .M3U Universal</span>
                         <span id="accStatusPill" class="text-[10px] font-mono px-2 py-0.5 rounded-full bg-pink-500/20 text-pink-300">EXP: NEVER</span>
                     </div>
                     <input
                         id="generatedM3uUrl"
                         type="text"
                         readonly
-                        class="w-full bg-[#120f22] border border-purple-500/20 rounded-xl px-2.5 py-2 text-[11px] font-mono text-slate-200 outline-none"
+                        class="w-full bg-[#120f22] border border-purple-500/20 rounded-xl px-2.5 py-2 text-[11px] font-mono text-emerald-300 outline-none"
                     >
+                    <p class="text-[10px] text-slate-400 leading-snug">
+                        Descarga <strong id="hintM3uFilename" class="text-white">dnplus_vip.m3u</strong> y súbelo a tu repo GitHub <code class="text-fuchsia-300">DNPlus-iptv-m3u4</code>: ese enlace corto terminado en <strong>.m3u</strong> funciona en cualquier IPTV.
+                    </p>
                     <div class="grid grid-cols-2 gap-2">
                         <button
                             type="button"
@@ -205,7 +208,7 @@
                             class="py-2 px-3 rounded-xl bg-violet-600 hover:bg-violet-500 text-white font-black text-xs flex items-center justify-center gap-1.5 cursor-pointer transition"
                         >
                             <i class="fa-solid fa-copy"></i>
-                            <span>Copiar Enlace</span>
+                            <span>Copiar URL .M3U</span>
                         </button>
                         <button
                             type="button"
@@ -213,7 +216,7 @@
                             class="py-2 px-3 rounded-xl bg-pink-600 hover:bg-pink-500 text-white font-black text-xs flex items-center justify-center gap-1.5 cursor-pointer transition"
                         >
                             <i class="fa-solid fa-file-arrow-down"></i>
-                            <span>Bajar .M3U Raw</span>
+                            <span>Bajar .M3U</span>
                         </button>
                     </div>
                     <button
@@ -478,19 +481,21 @@ https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8</textarea>
         }
 
         function updateAccountLink() {
-            const user = encodeURIComponent(document.getElementById('accUser')?.value.trim() || 'dnplus');
-            const pass = encodeURIComponent(document.getElementById('accPass')?.value.trim() || '123456');
+            const rawUser = (document.getElementById('accUser')?.value.trim() || 'dnplus_vip');
+            const safeUser = rawUser.replace(/[^a-zA-Z0-9_-]/g, '_').toLowerCase();
             const exp = document.getElementById('accExpiry')?.value || 'never';
-            const conn = document.getElementById('accMaxConn')?.value || 'unlimited';
             let base = (document.getElementById('accBaseUrl')?.value.trim() || 'https://tutv-xd.github.io/DNPlus-iptv-m3u4/');
-            if (!base.endsWith('/') && !base.endsWith('.php') && !base.endsWith('.html')) {
+            base = base.replace(/index\.html$/i, '');
+            if (!base.endsWith('/')) {
                 base += '/';
             }
-            const sep = base.includes('?') ? '&' : '?';
-            const fullUrl = `${base}${sep}username=${user}&password=${pass}&type=m3u_plus&output=m3u8&exp=${exp}&conn=${conn}`;
+            const fileName = `${safeUser}.m3u`;
+            const fullUrl = `${base}${fileName}`;
             const out = document.getElementById('generatedM3uUrl');
             const pill = document.getElementById('accStatusPill');
+            const hintEl = document.getElementById('hintM3uFilename');
             if (out) out.value = fullUrl;
+            if (hintEl) hintEl.textContent = fileName;
             if (pill) {
                 pill.textContent = exp === 'never' ? 'EXP: NEVER (ILIMITADO)' : `EXP: ${exp.toUpperCase()}`;
             }
@@ -849,10 +854,17 @@ https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8</textarea>
 
         function downloadAccountM3uFile() {
             const rawUser = document.getElementById('accUser')?.value.trim() || 'dnplus_vip';
-            const safeUser = rawUser.replace(/[^a-zA-Z0-9_-]/g, '_');
+            const safeUser = rawUser.replace(/[^a-zA-Z0-9_-]/g, '_').toLowerCase();
             const raw = document.getElementById('extm3uCodeBox')?.value || buildUniversalExtM3uString();
-            triggerM3uDownload(raw, `${safeUser}_dnplus.m3u`);
-            showToast(`Archivo ${safeUser}_dnplus.m3u descargado`);
+            const fileName = `${safeUser}.m3u`;
+            triggerM3uDownload(raw, fileName);
+            showToast(`Archivo ${fileName} descargado`);
+        }
+
+        function downloadM3uFile() {
+            const raw = document.getElementById('extm3uCodeBox')?.value || buildUniversalExtM3uString();
+            triggerM3uDownload(raw, 'lista.m3u');
+            showToast('Archivo lista.m3u descargado');
         }
 
         function downloadM3uFile() {
