@@ -252,7 +252,10 @@
                         🇦🇷 Argentina
                     </button>
                     <button type="button" onclick="loadPresetRepo('es')" class="px-2.5 py-1 rounded-xl bg-sky-600/20 hover:bg-sky-600 border border-sky-500/40 text-sky-200 hover:text-white text-[11px] font-extrabold cursor-pointer transition">
-                        🌎 Español
+                        🌎 Todos Español
+                    </button>
+                    <button type="button" onclick="addAllSpanishChannels()" class="px-2.5 py-1 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] font-black cursor-pointer transition shadow">
+                        + Sumar Todos Español
                     </button>
                     <button type="button" onclick="loadPresetRepo('sports')" class="px-2.5 py-1 rounded-xl bg-emerald-600/20 hover:bg-emerald-600 border border-emerald-500/40 text-emerald-200 hover:text-white text-[11px] font-extrabold cursor-pointer transition">
                         ⚽ Deportes
@@ -518,43 +521,67 @@ https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8</textarea>
             const out = [];
             let currentTitle = '';
             let currentGroup = 'TV en Vivo';
+            let currentLang = '';
 
             for (let i = 0; i < lines.length; i++) {
                 const line = lines[i].trim();
                 if (!line) continue;
                 if (line.startsWith('#EXTINF')) {
                     const grpMatch = line.match(/group-title="([^"]+)"/i);
+                    const langMatch = line.match(/tvg-language="([^"]+)"/i);
                     currentGroup = grpMatch ? grpMatch[1] : 'TV en Vivo';
+                    currentLang = langMatch ? langMatch[1].toLowerCase() : '';
                     const comma = line.lastIndexOf(',');
                     currentTitle = comma >= 0 ? line.slice(comma + 1).trim() : '';
                 } else if (!line.startsWith('#') && /^https?:\/\//i.test(line)) {
-                    out.push({
-                        title: currentTitle || `Canal ${out.length + 1}`,
-                        group: currentGroup,
-                        url: line,
-                        status: 'unknown'
-                    });
+                    const isEnglishOnly = /\b(english|eng)\b/i.test(currentLang) && !/\b(spanish|spa|español)\b/i.test(currentLang);
+                    if (!isEnglishOnly) {
+                        out.push({
+                            title: currentTitle || `Canal ${out.length + 1}`,
+                            group: currentGroup,
+                            url: line,
+                            status: 'unknown'
+                        });
+                    }
                     currentTitle = '';
+                    currentLang = '';
                 }
             }
             return out;
         }
 
-        async function loadPresetRepo(key) {
+        async function loadPresetRepo(key, autoAddAll = false) {
             const repoUrl = REPO_URLS[key];
             if (!repoUrl) return;
             const statusEl = document.getElementById('searchRepoStatus');
-            if (statusEl) statusEl.textContent = 'Buscando señales estables...';
+            if (statusEl) statusEl.textContent = 'Cargando todos los canales en español de IPTV-Org...';
 
             try {
                 const res = await fetch(repoUrl);
                 const text = await res.text();
                 searchedChannels = parseExtM3u(text);
-                if (statusEl) statusEl.textContent = 'Lista cargada • Toca Probar o + Agregar';
+                if (statusEl) statusEl.textContent = `Español cargado (${searchedChannels.length}) • Sin inglés`;
                 filterSearchedChannels();
+                if (autoAddAll && searchedChannels.length > 0) {
+                    const existingUrls = new Set(myPlaylist.map((c) => c.url));
+                    let added = 0;
+                    searchedChannels.forEach((ch) => {
+                        if (!existingUrls.has(ch.url)) {
+                            myPlaylist.push({ title: ch.title, group: ch.group || 'TV en Vivo', url: ch.url });
+                            existingUrls.add(ch.url);
+                            added++;
+                        }
+                    });
+                    saveAndRenderPlaylist();
+                    showToast(`${added} canales en español agregados a DNPlus IPTV`);
+                }
             } catch (e) {
                 if (statusEl) statusEl.textContent = 'Error al conectar con el repositorio';
             }
+        }
+
+        function addAllSpanishChannels() {
+            loadPresetRepo('es', true);
         }
 
         function filterSearchedChannels() {
@@ -769,7 +796,7 @@ https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8</textarea>
             renderSavedAccounts();
             saveAndRenderPlaylist();
             handleDirectM3uQueryMode();
-            loadPresetRepo('py');
+            loadPresetRepo('es', myPlaylist.length <= 1);
         });
     </script>
 </body>
