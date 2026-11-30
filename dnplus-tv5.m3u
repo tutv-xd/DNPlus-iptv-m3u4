@@ -1,4 +1,42 @@
 #EXTM3U x-tvg-url=""
+#EXTINF:-1 tvg-id="el_pa_s" tvg-name="El país" tvg-logo="https://i.postimg.cc/LXRZWmVc/Picsart-26-11-16-18-48-31-391.jpg" group-title="TV en Vivo",El país
+https://d2epgk1fomaa1g.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-9n8y4tw0bk3an/live/fast-channel-el-pais/fast-channel-el-pais.m3u8
+#EXTINF:-1 tvg-id="starz_plus" tvg-name="Starz plus" tvg-logo="https://i.postimg.cc/LXRZWmVc/Picsart-26-11-16-18-48-31-391.jpg" group-title="TV en Vivo",Starz plus
+http://45.184.109.10/live/69393EAE6ADBC65A68F942022362A202/51.m3u8
+#EXTINF:-1 tvg-id="tcl" tvg-name="TCL" tvg-logo="https://i.postimg.cc/LXRZWmVc/Picsart-26-11-16-18-48-31-391.jpg" group-title="TV en Vivo",TCL
+http://38.134.250.110:8000/play/a00n/index.m3u8
+#EXTINF:-1 tvg-id="venus_media" tvg-name="Venus media" tvg-logo="https://i.postimg.cc/LXRZWmVc/Picsart-26-11-16-18-48-31-391.jpg" group-title="TV en Vivo",Venus media
+https://tigocloud.desdeparaguay.net/venusmedia/venusmedia/playlist.m3u8
+#EXTINF:-1 tvg-id="uni_n_tv" tvg-name="Unión TV" tvg-logo="https://i.postimg.cc/LXRZWmVc/Picsart-26-11-16-18-48-31-391.jpg" group-title="TV en Vivo",Unión TV
+https://tigocloud.desdeparaguay.net/800tv/800tv/playlist.m3u8
+#EXTINF:-1 tvg-id="disney_jr_latino" tvg-name="Disney jr latino" tvg-logo="https://i.postimg.cc/LXRZWmVc/Picsart-26-11-16-18-48-31-391.jpg" group-title="TV en Vivo",Disney jr latino
+http://181.78.14.26:4000/play/a073/index.m3u8
+#EXTINF:-1 tvg-id="telemundo_novelas" tvg-name="Telemundo novelas" tvg-logo="https://i.postimg.cc/LXRZWmVc/Picsart-26-11-16-18-48-31-391.jpg" group-title="TV en Vivo",Telemundo novelas
+https://jmp2.uk/plu-5cf96cc422df39f1a338d165.m3u8
+#EXTINF:-1 tvg-id="todo_novelas" tvg-name="Todo novelas" tvg-logo="https://i.postimg.cc/LXRZWmVc/Picsart-26-11-16-18-48-31-391.jpg" group-title="TV en Vivo",Todo novelas
+https://dtsszjrztq9ti.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-yshah5p4v45g1/ToDoNovelas_ES.m3u8
+#EXTINF:-1 tvg-id="tlnovelas" tvg-name="Tlnovelas" tvg-logo="https://i.postimg.cc/LXRZWmVc/Picsart-26-11-16-18-48-31-391.jpg" group-title="TV en Vivo",Tlnovelas
+http://167.249.23.102:8000/play/a0g8/index.m3u8
+#EXTINF:-1 tvg-id="viva_novelas" tvg-name="Viva Novelas" tvg-logo="https://i.postimg.cc/LXRZWmVc/Picsart-26-11-16-18-48-31-391.jpg" group-title="TV en Vivo",Viva Novelas
+https://r.il.cdn-redge.media/livehls/oil/freetv/live/viva/live.livx/playlist.m3u8
+#EXTINF:-1 tvg-id="rcn_novelas" tvg-name="RCN NOVELAS" tvg-logo="https://i.postimg.cc/LXRZWmVc/Picsart-26-11-16-18-48-31-391.jpg" group-title="TV en Vivo",RCN NOVELAS
+https://streaming.onnethn.com/RCN_NOVELAS/playlist.m3u8
+#EXTINF:-1 tvg-id="las_estrellas_2" tvg-name="Las estrellas 2" tvg-logo="https://i.postimg.cc/LXRZWmVc/Picsart-26-11-16-18-48-31-391.jpg" group-title="TV en Vivo",Las estrellas 2
+https://channel01-onlymex.akamaized.net/hls/live/2022749/event01/index.m3u8
+#EXTINF:-1 tvg-id="las_estrellas_1" tvg-name="Las estrellas 1" tvg-logo="https://i.postimg.cc/LXRZWmVc/Picsart-26-11-16-18-48-31-391.jpg" group-title="TV en Vivo",Las estrellas 1
+https://streaming.onnethn.com/LAS_ESTRELLAS_HD/playlist.m3u8
+#EXTINF:-1 tvg-id="nick_jr" tvg-name="Nick jr" tvg-logo="https://i.postimg.cc/LXRZWmVc/Picsart-26-11-16-18-48-31-391.jpg" group-title="TV en Vivo",Nick jr
+http://88.212.15.50/live/test_nick_jr/playlist.m3u8
+#EXTINF:-1 tvg-id="hnbo" tvg-name="HNBO" tvg-logo="https://i.postimg.cc/LXRZWmVc/Picsart-26-11-16-18-48-31-391.jpg" group-title="TV en Vivo",HNBO
+http://88.212.15.50/live/test_hbo3_hd_hevc/playlist.m3u8
+#EXTINF:-1 tvg-id="discovery_junior" tvg-name="Discovery junior" tvg-logo="https://i.postimg.cc/LXRZWmVc/Picsart-26-11-16-18-48-31-391.jpg" group-title="TV en Vivo",Discovery junior
+http://88.212.15.50/live/test_disney_junior/playlist.m3u8
+#EXTINF:-1 tvg-id="unicanal" tvg-name="Unicanal" tvg-logo="https://i.postimg.cc/LXRZWmVc/Picsart-26-11-16-18-48-31-391.jpg" group-title="TV en Vivo",Unicanal
+http://45.184.109.10/live/69393EAE6ADBC65A68F942022362A202/72.m3u8
+#EXTINF:-1 tvg-id="unicanal" tvg-name="Unicanal" tvg-logo="https://i.postimg.cc/LXRZWmVc/Picsart-26-11-16-18-48-31-391.jpg" group-title="TV en Vivo",Unicanal
+http://45.184.109.10/live/69393EAE6ADBC65A68F942022362A202/72.m3u8
+#EXTINF:-1 tvg-id="unicanal" tvg-name="Unicanal" tvg-logo="https://i.postimg.cc/LXRZWmVc/Picsart-26-11-16-18-48-31-391.jpg" group-title="TV en Vivo",Unicanal
+http://45.184.109.10/live/69393EAE6ADBC65A68F942022362A202/72.m3u8
 #EXTINF:-1 tvg-id="weatherspy_mexico_720p_" tvg-name="WeatherSpy (Mexico) (720p)" tvg-logo="https://i.postimg.cc/LXRZWmVc/Picsart-26-11-16-18-48-31-391.jpg" group-title="Weather",WeatherSpy (Mexico) (720p)
 https://jukin-weatherspy-2-mx.samsung.wurl.tv/playlist.m3u8
 #EXTINF:-1 tvg-id="lifetime_latin_america_mexico_1080p_" tvg-name="Lifetime Latin America Mexico (1080p)" tvg-logo="https://i.postimg.cc/LXRZWmVc/Picsart-26-11-16-18-48-31-391.jpg" group-title="Entertainment",Lifetime Latin America Mexico (1080p)
