@@ -819,15 +819,32 @@ https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8</textarea>
 
         function triggerM3uDownload(content, filename) {
             const cleanContent = content.endsWith('\r\n') ? content : content + '\r\n';
-            const blob = new Blob([cleanContent], { type: 'application/vnd.apple.mpegurl;charset=utf-8' });
-            const a = document.createElement('a');
-            const objectUrl = URL.createObjectURL(blob);
-            a.href = objectUrl;
-            a.download = filename;
-            document.body.appendChild(a);
-            a.click();
-            document.body.removeChild(a);
-            setTimeout(() => URL.revokeObjectURL(objectUrl), 1500);
+            const isInAppWebView = /FBAN|FBAV|FB_IAB|Instagram|WhatsApp|wv\)/i.test(navigator.userAgent || '');
+
+            try {
+                const blob = new Blob([cleanContent], { type: 'application/octet-stream' });
+                const objectUrl = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = objectUrl;
+                a.download = filename;
+                a.style.display = 'none';
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                setTimeout(() => URL.revokeObjectURL(objectUrl), 4000);
+            } catch (e) {
+                const dataUrl = 'data:application/octet-stream;charset=utf-8,' + encodeURIComponent(cleanContent);
+                const a = document.createElement('a');
+                a.href = dataUrl;
+                a.download = filename;
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+            }
+
+            if (isInAppWebView) {
+                showToast('Si estás en Facebook/WhatsApp, toca ⋮ arriba y elige "Abrir en Chrome" para guardar en Descargas');
+            }
         }
 
         function downloadAccountM3uFile() {
