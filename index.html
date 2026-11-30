@@ -15,61 +15,70 @@
     <style>
         body {
             font-family: 'Inter', sans-serif;
-            background-color: #030712;
+            background: radial-gradient(circle at top center, #1b0d2e 0%, #07050f 45%, #05040a 100%);
             color: #f8fafc;
         }
         .custom-scroll::-webkit-scrollbar {
             width: 6px;
         }
         .custom-scroll::-webkit-scrollbar-track {
-            background: rgba(15, 23, 42, 0.8);
+            background: rgba(13, 11, 24, 0.85);
             border-radius: 9999px;
         }
         .custom-scroll::-webkit-scrollbar-thumb {
-            background: rgba(56, 189, 248, 0.4);
+            background: rgba(192, 132, 252, 0.45);
             border-radius: 9999px;
+        }
+        .neon-cta-btn {
+            background: linear-gradient(90deg, #9333ea 0%, #c026d3 50%, #ec4899 100%);
+            box-shadow: 0 10px 28px rgba(217, 70, 239, 0.35);
+        }
+        .neon-cta-btn:hover {
+            background: linear-gradient(90deg, #a855f7 0%, #d946ef 50%, #f43f5e 100%);
+            box-shadow: 0 12px 34px rgba(236, 72, 153, 0.48);
         }
     </style>
 </head>
-<body class="min-h-screen bg-[#030712] text-slate-100 flex flex-col justify-between selection:bg-sky-500 selection:text-white">
+<body class="min-h-screen bg-[#07050f] text-slate-100 flex flex-col justify-between selection:bg-fuchsia-500 selection:text-white">
 
-    <!-- Cabecera Principal -->
-    <header class="sticky top-0 z-30 bg-[#07122b]/95 backdrop-blur-md border-b border-blue-900/70 shadow-lg">
-        <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+    <!-- Cabecera Principal Estilo Neón Púrpura / Fucsia -->
+    <header class="sticky top-0 z-30 bg-[#090714]/90 backdrop-blur-xl border-b border-purple-500/25 shadow-[0_8px_30px_rgba(0,0,0,0.75)]">
+        <div class="max-w-7xl mx-auto px-4 py-3.5 flex flex-wrap items-center justify-between gap-3">
             <div class="flex items-center gap-3">
-                <div class="w-10 h-10 rounded-2xl bg-sky-500/15 border border-sky-400/40 p-1 flex items-center justify-center shrink-0">
+                <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-violet-600/30 to-pink-500/30 border border-purple-400/40 p-1 flex items-center justify-center shrink-0 shadow-[0_0_20px_rgba(168,85,247,0.3)]">
                     <img
                         src="https://i.postimg.cc/LXRZWmVc/Picsart-26-11-16-18-48-31-391.jpg"
                         alt="DNPlus IPTV Studio"
-                        onerror="this.onerror=null;this.src='https://placehold.co/80x80/0f172a/38bdf8?text=DN5';"
+                        onerror="this.onerror=null;this.src='https://placehold.co/80x80/120c24/e879f9?text=DN5';"
                         class="w-full h-full object-contain rounded-xl"
                     >
                 </div>
                 <div>
-                    <div class="flex items-center gap-2">
-                        <h1 class="text-base sm:text-lg font-black text-white">
-                            DNPlus <span class="text-sky-400">IPTV Studio</span>
+                    <div class="flex items-center gap-2 flex-wrap">
+                        <h1 class="text-base sm:text-lg font-black text-white tracking-tight">
+                            DNPlus <span class="bg-gradient-to-r from-violet-400 via-fuchsia-400 to-pink-400 bg-clip-text text-transparent">IPTV Studio</span>
                         </h1>
-                        <span class="px-2 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 text-[10px] font-black uppercase">
-                            PRO M3U / M3U8
+                        <span class="px-2.5 py-0.5 rounded-full bg-purple-500/15 border border-purple-400/35 text-purple-200 text-[10px] font-bold flex items-center gap-1">
+                            <i class="fa-solid fa-sparkles text-fuchsia-400 text-[9px]"></i>
+                            <span>PRO M3U / M3U8</span>
                         </span>
                     </div>
                     <p class="text-[11px] text-slate-400">
-                        Generador de Cuentas con Usuario/Clave • Buscador de Señales Estables • Editor #EXTM3U
+                        Generador de Cuentas M3U • Canales Estables en Español • Editor #EXTM3U
                     </p>
                 </div>
             </div>
 
             <div class="flex items-center gap-2">
-                <span class="px-3 py-1.5 rounded-xl bg-slate-900 border border-slate-800 text-xs font-extrabold text-sky-300">
-                    Canales en tu lista: <strong id="headerChannelCount" class="text-white">0</strong>
+                <span class="px-3 py-1.5 rounded-full bg-[#12101f] border border-purple-500/30 text-xs font-bold text-purple-200">
+                    Canales: <strong id="headerChannelCount" class="text-white">0</strong>
                 </span>
                 <button
                     type="button"
                     onclick="downloadM3uFile()"
-                    class="bg-emerald-600 hover:bg-emerald-500 text-white font-black px-3.5 py-2 rounded-xl text-xs flex items-center gap-1.5 cursor-pointer transition shadow-lg"
+                    class="neon-cta-btn text-white font-black px-4 py-2 rounded-2xl text-xs flex items-center gap-1.5 cursor-pointer transition"
                 >
-                    <i class="fa-solid fa-file-arrow-down"></i>
+                    <i class="fa-solid fa-sparkles"></i>
                     <span>Descargar .M3U</span>
                 </button>
             </div>
@@ -77,8 +86,8 @@
     </header>
 
     <!-- Notificación Flotante -->
-    <div id="studioToast" class="hidden fixed bottom-5 right-5 z-50 bg-[#0b1938] border border-sky-400/60 text-white px-4 py-2.5 rounded-2xl shadow-2xl text-xs font-bold flex items-center gap-2">
-        <i class="fa-solid fa-circle-check text-emerald-400"></i>
+    <div id="studioToast" class="hidden fixed bottom-5 right-5 z-50 bg-[#141026] border border-fuchsia-400/60 text-white px-4 py-2.5 rounded-2xl shadow-[0_10px_30px_rgba(217,70,239,0.35)] text-xs font-bold flex items-center gap-2">
+        <i class="fa-solid fa-sparkles text-fuchsia-400"></i>
         <span id="studioToastText">Listo</span>
     </div>
 
@@ -89,12 +98,12 @@
         <section class="lg:col-span-4 flex flex-col gap-4">
 
             <!-- Tarjeta Generador de Cuenta IPTV -->
-            <div class="bg-[#0a1329] border border-blue-900/70 rounded-3xl p-4 flex flex-col gap-3 shadow-xl">
+            <div class="bg-[#0d0b18]/95 border border-purple-500/25 rounded-3xl p-4 flex flex-col gap-3 shadow-[0_16px_40px_rgba(0,0,0,0.65)]">
                 <div class="flex items-center justify-between">
-                    <h2 class="text-xs font-black text-sky-400 uppercase tracking-wider flex items-center gap-1.5">
-                        <i class="fa-solid fa-key"></i> 1. Crear Cuenta & Enlace M3U
+                    <h2 class="text-xs font-black text-fuchsia-300 uppercase tracking-wider flex items-center gap-1.5">
+                        <i class="fa-solid fa-key text-pink-400"></i> 1. Crear Cuenta & Enlace M3U
                     </h2>
-                    <span class="text-[10px] px-2 py-0.5 rounded bg-sky-500/20 text-sky-300 font-bold">Xtream / M3U</span>
+                    <span class="text-[10px] px-2.5 py-0.5 rounded-full bg-purple-500/20 border border-purple-400/30 text-purple-200 font-bold">Xtream / M3U</span>
                 </div>
 
                 <div class="grid grid-cols-2 gap-2">
@@ -105,7 +114,7 @@
                             type="text"
                             value="dnplus_vip"
                             oninput="updateAccountLink()"
-                            class="w-full bg-slate-950 border border-slate-800 focus:border-sky-500 rounded-xl px-3 py-2 text-xs text-white outline-none"
+                            class="w-full bg-[#07050f] border border-purple-500/25 focus:border-fuchsia-400 rounded-xl px-3 py-2 text-xs text-white outline-none transition"
                         >
                     </div>
                     <div>
@@ -116,13 +125,13 @@
                                 type="text"
                                 value="202655"
                                 oninput="updateAccountLink()"
-                                class="w-full bg-slate-950 border border-slate-800 focus:border-sky-500 rounded-xl px-3 py-2 text-xs text-white outline-none"
+                                class="w-full bg-[#07050f] border border-purple-500/25 focus:border-fuchsia-400 rounded-xl px-3 py-2 text-xs text-white outline-none transition"
                             >
                             <button
                                 type="button"
                                 onclick="generateRandomCreds()"
                                 title="Generar aleatorio"
-                                class="px-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-sky-300 text-xs cursor-pointer"
+                                class="px-2.5 rounded-xl bg-purple-500/20 hover:bg-purple-500/35 border border-purple-400/30 text-purple-200 text-xs cursor-pointer transition"
                             >
                                 <i class="fa-solid fa-dice"></i>
                             </button>
@@ -136,7 +145,7 @@
                         <select
                             id="accExpiry"
                             onchange="updateAccountLink()"
-                            class="w-full bg-slate-950 border border-slate-800 focus:border-sky-500 rounded-xl px-2.5 py-2 text-xs text-white outline-none"
+                            class="w-full bg-[#07050f] border border-purple-500/25 focus:border-fuchsia-400 rounded-xl px-2.5 py-2 text-xs text-white outline-none"
                         >
                             <option value="never">Never (Nunca caduca)</option>
                             <option value="30d">30 Días (Mensual)</option>
@@ -149,7 +158,7 @@
                         <select
                             id="accMaxConn"
                             onchange="updateAccountLink()"
-                            class="w-full bg-slate-950 border border-slate-800 focus:border-sky-500 rounded-xl px-2.5 py-2 text-xs text-white outline-none"
+                            class="w-full bg-[#07050f] border border-purple-500/25 focus:border-fuchsia-400 rounded-xl px-2.5 py-2 text-xs text-white outline-none"
                         >
                             <option value="unlimited">Ilimitadas (Miles)</option>
                             <option value="1">1 Dispositivo</option>
@@ -160,33 +169,33 @@
                 </div>
 
                 <div>
-                    <label class="block text-[10px] font-bold text-slate-400 mb-1">Tu Servidor Base (tu web GitHub Pages o Raw M3U)</label>
+                    <label class="block text-[10px] font-bold text-slate-400 mb-1">Tu Servidor Base (GitHub Pages o Raw M3U)</label>
                     <input
                         id="accBaseUrl"
                         type="url"
                         value="https://tutv-xd.github.io/DNPlus-iptv-m3u4/"
                         oninput="updateAccountLink()"
-                        class="w-full bg-slate-950 border border-slate-800 focus:border-sky-500 rounded-xl px-3 py-2 text-xs text-sky-300 outline-none"
+                        class="w-full bg-[#07050f] border border-purple-500/25 focus:border-fuchsia-400 rounded-xl px-3 py-2 text-xs text-fuchsia-300 outline-none"
                     >
                 </div>
 
                 <!-- Enlace M3U Generado con Usuario y Contraseña -->
-                <div class="bg-slate-950 border border-sky-500/40 rounded-2xl p-3 flex flex-col gap-2">
+                <div class="bg-[#080612] border border-fuchsia-500/35 rounded-2xl p-3 flex flex-col gap-2">
                     <div class="flex items-center justify-between">
-                        <span class="text-[10px] font-black text-emerald-400 uppercase">Enlace M3U Plus Generado</span>
-                        <span id="accStatusPill" class="text-[10px] font-mono text-amber-300">EXP: NEVER</span>
+                        <span class="text-[10px] font-black text-fuchsia-300 uppercase">Enlace M3U Plus Generado</span>
+                        <span id="accStatusPill" class="text-[10px] font-mono px-2 py-0.5 rounded-full bg-pink-500/20 text-pink-300">EXP: NEVER</span>
                     </div>
                     <input
                         id="generatedM3uUrl"
                         type="text"
                         readonly
-                        class="w-full bg-slate-900 border border-slate-800 rounded-xl px-2.5 py-2 text-[11px] font-mono text-slate-200 outline-none"
+                        class="w-full bg-[#120f22] border border-purple-500/20 rounded-xl px-2.5 py-2 text-[11px] font-mono text-slate-200 outline-none"
                     >
                     <div class="grid grid-cols-2 gap-2">
                         <button
                             type="button"
                             onclick="copyGeneratedLink()"
-                            class="py-2 px-3 rounded-xl bg-sky-600 hover:bg-sky-500 text-white font-black text-xs flex items-center justify-center gap-1.5 cursor-pointer transition"
+                            class="py-2 px-3 rounded-xl bg-violet-600 hover:bg-violet-500 text-white font-black text-xs flex items-center justify-center gap-1.5 cursor-pointer transition"
                         >
                             <i class="fa-solid fa-copy"></i>
                             <span>Copiar Enlace</span>
@@ -194,7 +203,7 @@
                         <button
                             type="button"
                             onclick="downloadAccountM3uFile()"
-                            class="py-2 px-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-xs flex items-center justify-center gap-1.5 cursor-pointer transition"
+                            class="py-2 px-3 rounded-xl bg-pink-600 hover:bg-pink-500 text-white font-black text-xs flex items-center justify-center gap-1.5 cursor-pointer transition"
                         >
                             <i class="fa-solid fa-file-arrow-down"></i>
                             <span>Bajar .M3U Cuenta</span>
@@ -203,29 +212,29 @@
                     <button
                         type="button"
                         onclick="saveClientAccount()"
-                        class="w-full py-2 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-black text-xs flex items-center justify-center gap-1.5 cursor-pointer transition"
+                        class="neon-cta-btn w-full py-2.5 px-3 rounded-2xl text-white font-black text-xs flex items-center justify-center gap-1.5 cursor-pointer transition"
                     >
-                        <i class="fa-solid fa-user-plus"></i>
+                        <i class="fa-solid fa-sparkles"></i>
                         <span>Guardar Cuenta en Panel</span>
                     </button>
                 </div>
 
-                <!-- Cuentas Creadas Guardadas -->
-                <div class="flex flex-col gap-1.5 pt-1 border-t border-slate-800">
+                <!-- Cuentas Creadas Guardadas (Estilo Tarjetas Modernas como la Captura) -->
+                <div class="flex flex-col gap-1.5 pt-1 border-t border-purple-500/20">
                     <span class="text-[10px] font-black text-slate-400 uppercase">Cuentas Activas Guardadas (<span id="savedAccountsCount">0</span>)</span>
-                    <div id="savedAccountsList" class="flex flex-col gap-1.5 max-h-40 overflow-y-auto pr-1 custom-scroll"></div>
+                    <div id="savedAccountsList" class="flex flex-col gap-2 max-h-44 overflow-y-auto pr-1 custom-scroll"></div>
                 </div>
             </div>
 
             <!-- Monitor Probador de Enlaces M3U8 -->
-            <div class="bg-[#0a1329] border border-blue-900/70 rounded-3xl p-4 flex flex-col gap-2.5 shadow-xl">
+            <div class="bg-[#0d0b18]/95 border border-purple-500/25 rounded-3xl p-4 flex flex-col gap-2.5 shadow-[0_16px_40px_rgba(0,0,0,0.65)]">
                 <div class="flex items-center justify-between">
-                    <h2 class="text-xs font-black text-emerald-400 uppercase tracking-wider flex items-center gap-1.5">
-                        <i class="fa-solid fa-signal"></i> Probador de Señal M3U8
+                    <h2 class="text-xs font-black text-fuchsia-300 uppercase tracking-wider flex items-center gap-1.5">
+                        <i class="fa-solid fa-signal text-pink-400"></i> Probador de Señal M3U8
                     </h2>
-                    <span id="testerStatusBadge" class="text-[10px] px-2 py-0.5 rounded bg-slate-800 text-slate-300 font-bold">En espera</span>
+                    <span id="testerStatusBadge" class="text-[10px] px-2.5 py-0.5 rounded-full bg-purple-500/20 text-purple-200 font-bold">En espera</span>
                 </div>
-                <div class="w-full aspect-video bg-black rounded-2xl overflow-hidden border border-slate-800">
+                <div class="w-full aspect-video bg-black rounded-2xl overflow-hidden border border-purple-500/30">
                     <video id="studioTestVideo" class="w-full h-full object-contain bg-black" controls playsinline></video>
                 </div>
                 <p id="testerChannelName" class="text-xs font-bold text-slate-300 truncate">Toca "Probar" en cualquier canal para verificar si está estable</p>
@@ -235,35 +244,35 @@
 
         <!-- COLUMNA 2 (4 cols): BUSCADOR DE CANALES Y LISTAS ESTABLES M3U / M3U8 -->
         <section class="lg:col-span-4 flex flex-col gap-4">
-            <div class="bg-[#0a1329] border border-blue-900/70 rounded-3xl p-4 flex flex-col gap-3 shadow-xl h-full">
+            <div class="bg-[#0d0b18]/95 border border-purple-500/25 rounded-3xl p-4 flex flex-col gap-3 shadow-[0_16px_40px_rgba(0,0,0,0.65)] h-full">
                 <div class="flex items-center justify-between">
-                    <h2 class="text-xs font-black text-amber-400 uppercase tracking-wider flex items-center gap-1.5">
-                        <i class="fa-solid fa-magnifying-glass"></i> 2. Buscador de Canales Estables
+                    <h2 class="text-xs font-black text-fuchsia-300 uppercase tracking-wider flex items-center gap-1.5">
+                        <i class="fa-solid fa-magnifying-glass text-pink-400"></i> 2. Buscador de Canales Estables
                     </h2>
-                    <span class="text-[10px] text-slate-400">IPTV-Org & M3U8</span>
+                    <span class="text-[10px] text-purple-300/80">IPTV-Org Español</span>
                 </div>
 
                 <!-- Filtros Rápidos por País / Género -->
                 <div class="flex flex-wrap gap-1.5">
-                    <button type="button" onclick="loadPresetRepo('py')" class="px-2.5 py-1 rounded-xl bg-sky-600/20 hover:bg-sky-600 border border-sky-500/40 text-sky-200 hover:text-white text-[11px] font-extrabold cursor-pointer transition">
+                    <button type="button" onclick="loadPresetRepo('py')" class="px-2.5 py-1 rounded-full bg-purple-500/15 hover:bg-purple-600 border border-purple-400/30 text-purple-200 hover:text-white text-[11px] font-bold cursor-pointer transition">
                         🇵🇾 Paraguay
                     </button>
-                    <button type="button" onclick="loadPresetRepo('ar')" class="px-2.5 py-1 rounded-xl bg-sky-600/20 hover:bg-sky-600 border border-sky-500/40 text-sky-200 hover:text-white text-[11px] font-extrabold cursor-pointer transition">
+                    <button type="button" onclick="loadPresetRepo('ar')" class="px-2.5 py-1 rounded-full bg-purple-500/15 hover:bg-purple-600 border border-purple-400/30 text-purple-200 hover:text-white text-[11px] font-bold cursor-pointer transition">
                         🇦🇷 Argentina
                     </button>
-                    <button type="button" onclick="loadPresetRepo('es')" class="px-2.5 py-1 rounded-xl bg-sky-600/20 hover:bg-sky-600 border border-sky-500/40 text-sky-200 hover:text-white text-[11px] font-extrabold cursor-pointer transition">
+                    <button type="button" onclick="loadPresetRepo('es')" class="px-2.5 py-1 rounded-full bg-purple-500/15 hover:bg-purple-600 border border-purple-400/30 text-purple-200 hover:text-white text-[11px] font-bold cursor-pointer transition">
                         🌎 Todos Español
                     </button>
-                    <button type="button" onclick="addAllSpanishChannels()" class="px-2.5 py-1 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] font-black cursor-pointer transition shadow">
+                    <button type="button" onclick="addAllSpanishChannels()" class="neon-cta-btn px-3 py-1 rounded-full text-white text-[11px] font-black cursor-pointer transition">
                         + Sumar Todos Español
                     </button>
-                    <button type="button" onclick="loadPresetRepo('sports')" class="px-2.5 py-1 rounded-xl bg-emerald-600/20 hover:bg-emerald-600 border border-emerald-500/40 text-emerald-200 hover:text-white text-[11px] font-extrabold cursor-pointer transition">
+                    <button type="button" onclick="loadPresetRepo('sports')" class="px-2.5 py-1 rounded-full bg-pink-500/15 hover:bg-pink-600 border border-pink-400/30 text-pink-200 hover:text-white text-[11px] font-bold cursor-pointer transition">
                         ⚽ Deportes
                     </button>
-                    <button type="button" onclick="loadPresetRepo('movies')" class="px-2.5 py-1 rounded-xl bg-violet-600/20 hover:bg-violet-600 border border-violet-500/40 text-violet-200 hover:text-white text-[11px] font-extrabold cursor-pointer transition">
+                    <button type="button" onclick="loadPresetRepo('movies')" class="px-2.5 py-1 rounded-full bg-violet-500/15 hover:bg-violet-600 border border-violet-400/30 text-violet-200 hover:text-white text-[11px] font-bold cursor-pointer transition">
                         🎬 Cine
                     </button>
-                    <button type="button" onclick="loadPresetRepo('music')" class="px-2.5 py-1 rounded-xl bg-fuchsia-600/20 hover:bg-fuchsia-600 border border-fuchsia-500/40 text-fuchsia-200 hover:text-white text-[11px] font-extrabold cursor-pointer transition">
+                    <button type="button" onclick="loadPresetRepo('music')" class="px-2.5 py-1 rounded-full bg-fuchsia-500/15 hover:bg-fuchsia-600 border border-fuchsia-400/30 text-fuchsia-200 hover:text-white text-[11px] font-bold cursor-pointer transition">
                         🎵 Música
                     </button>
                 </div>
@@ -275,12 +284,12 @@
                         type="text"
                         oninput="filterSearchedChannels()"
                         placeholder="Buscar canal (ej: Telefe, TNT, Tigo, Noticias...)"
-                        class="w-full bg-slate-950 border border-slate-800 focus:border-amber-400 rounded-xl px-3 py-2 text-xs text-white placeholder-slate-500 outline-none"
+                        class="w-full bg-[#07050f] border border-purple-500/25 focus:border-fuchsia-400 rounded-xl px-3 py-2 text-xs text-white placeholder-slate-500 outline-none"
                     >
                     <button
                         type="button"
                         onclick="verifyVisibleStreams()"
-                        class="px-3 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-xs shrink-0 cursor-pointer transition"
+                        class="px-3 py-2 rounded-xl bg-fuchsia-600 hover:bg-fuchsia-500 text-white font-black text-xs shrink-0 cursor-pointer transition"
                         title="Verificar cuáles están activos"
                     >
                         <i class="fa-solid fa-stethoscope"></i>
@@ -288,8 +297,8 @@
                 </div>
 
                 <div class="flex items-center justify-between text-[11px] text-slate-400">
-                    <span id="searchRepoStatus">Elige un botón arriba o busca por nombre</span>
-                    <span id="searchFoundCount" class="font-mono text-amber-300 font-bold">0</span>
+                    <span id="searchRepoStatus">Cargando canales en español...</span>
+                    <span id="searchFoundCount" class="font-mono text-pink-300 font-bold">0</span>
                 </div>
 
                 <!-- Lista de Resultados con Botón Probar y Agregar -->
@@ -299,34 +308,34 @@
 
         <!-- COLUMNA 3 (4 cols): EDITOR #EXTM3U Y CONSTRUCTOR DE TU LISTA PROPIA -->
         <section class="lg:col-span-4 flex flex-col gap-4">
-            <div class="bg-[#0a1329] border border-blue-900/70 rounded-3xl p-4 flex flex-col gap-3 shadow-xl h-full">
+            <div class="bg-[#0d0b18]/95 border border-purple-500/25 rounded-3xl p-4 flex flex-col gap-3 shadow-[0_16px_40px_rgba(0,0,0,0.65)] h-full">
                 <div class="flex items-center justify-between">
-                    <h2 class="text-xs font-black text-emerald-400 uppercase tracking-wider flex items-center gap-1.5">
-                        <i class="fa-solid fa-code"></i> 3. Constructor & Editor #EXTM3U
+                    <h2 class="text-xs font-black text-fuchsia-300 uppercase tracking-wider flex items-center gap-1.5">
+                        <i class="fa-solid fa-code text-pink-400"></i> 3. Constructor & Editor #EXTM3U
                     </h2>
                     <button
                         type="button"
                         onclick="copyRawM3uText()"
-                        class="px-2.5 py-1 rounded-xl bg-slate-800 hover:bg-sky-600 text-sky-300 hover:text-white text-[11px] font-bold cursor-pointer transition"
+                        class="px-3 py-1 rounded-full bg-purple-500/20 hover:bg-fuchsia-600 border border-purple-400/30 text-purple-200 hover:text-white text-[11px] font-bold cursor-pointer transition"
                     >
                         <i class="fa-solid fa-copy mr-1"></i>Copiar #EXTM3U
                     </button>
                 </div>
 
                 <!-- Formulario Rápido para Escribir Canal M3U8 -->
-                <form onsubmit="addManualM3u8(event)" class="bg-slate-950/90 border border-slate-800 rounded-2xl p-3 flex flex-col gap-2">
-                    <p class="text-[10px] font-black text-sky-400 uppercase">Agregar Enlace M3U8 Manualmente</p>
+                <form onsubmit="addManualM3u8(event)" class="bg-[#080612] border border-purple-500/25 rounded-2xl p-3 flex flex-col gap-2">
+                    <p class="text-[10px] font-black text-fuchsia-300 uppercase">Agregar Enlace M3U8 Manualmente</p>
                     <div class="grid grid-cols-2 gap-2">
                         <input
                             id="manualName"
                             type="text"
                             required
                             placeholder="Nombre (ej: Canal 5 HD)"
-                            class="w-full bg-slate-900 border border-slate-800 rounded-xl px-2.5 py-2 text-xs text-white outline-none"
+                            class="w-full bg-[#120f22] border border-purple-500/25 rounded-xl px-2.5 py-2 text-xs text-white outline-none"
                         >
                         <select
                             id="manualGroup"
-                            class="w-full bg-slate-900 border border-slate-800 rounded-xl px-2.5 py-2 text-xs text-white outline-none"
+                            class="w-full bg-[#120f22] border border-purple-500/25 rounded-xl px-2.5 py-2 text-xs text-white outline-none"
                         >
                             <option value="TV en Vivo">TV en Vivo</option>
                             <option value="Deportes">Deportes</option>
@@ -343,11 +352,11 @@
                         type="url"
                         required
                         placeholder="https://servidor.com/canal/index.m3u8"
-                        class="w-full bg-slate-900 border border-slate-800 rounded-xl px-2.5 py-2 text-xs text-white outline-none"
+                        class="w-full bg-[#120f22] border border-purple-500/25 rounded-xl px-2.5 py-2 text-xs text-white outline-none"
                     >
                     <button
                         type="submit"
-                        class="w-full py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-black text-xs flex items-center justify-center gap-1.5 cursor-pointer transition"
+                        class="neon-cta-btn w-full py-2.5 rounded-2xl text-white font-black text-xs flex items-center justify-center gap-1.5 cursor-pointer transition"
                     >
                         <i class="fa-solid fa-plus"></i>
                         <span>Agregar a Mi Lista #EXTM3U</span>
@@ -358,14 +367,14 @@
                 <div class="flex flex-col gap-1.5 flex-1">
                     <div class="flex items-center justify-between">
                         <span class="text-[10px] font-black text-slate-400 uppercase">Código #EXTM3U Listo para Pastebin / GitHub</span>
-                        <button type="button" onclick="syncFromTextarea()" class="text-[10px] text-amber-400 hover:underline font-bold cursor-pointer">
+                        <button type="button" onclick="syncFromTextarea()" class="text-[10px] text-pink-400 hover:underline font-bold cursor-pointer">
                             Aplicar cambios del texto
                         </button>
                     </div>
                     <textarea
                         id="extm3uCodeBox"
                         rows="12"
-                        class="w-full flex-1 bg-slate-950 border border-slate-800 focus:border-emerald-500 rounded-2xl p-3 font-mono text-[11px] text-emerald-300 outline-none resize-none custom-scroll"
+                        class="w-full flex-1 bg-[#07050f] border border-purple-500/25 focus:border-fuchsia-400 rounded-2xl p-3 font-mono text-[11px] text-fuchsia-300 outline-none resize-none custom-scroll"
                     >#EXTM3U
 #EXTINF:-1 tvg-name="DNPlus TV Canal 5" group-title="TV en Vivo",DNPlus TV Canal 5
 https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8</textarea>
@@ -375,7 +384,7 @@ https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8</textarea>
 
     </main>
 
-    <footer class="bg-[#07122b] border-t border-blue-950 py-3 text-center text-xs text-slate-400">
+    <footer class="bg-[#090714] border-t border-purple-500/20 py-3 text-center text-xs text-slate-400">
         &copy; 2026 DNPlus IPTV Studio • Canal 5 Caaguazú Paraguay
     </footer>
 
@@ -495,18 +504,27 @@ https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8</textarea>
             }
             listEl.innerHTML = '';
             savedAccounts.forEach((acc, idx) => {
+                const isEven = idx % 2 === 0;
+                const avatarGrad = isEven ? 'from-violet-500 to-indigo-500' : 'from-pink-500 to-rose-500';
+                const pillStyle = isEven ? 'bg-purple-500/20 text-purple-300 border-purple-400/30' : 'bg-pink-500/20 text-pink-300 border-pink-400/30';
                 const row = document.createElement('div');
-                row.className = 'p-2 rounded-xl bg-slate-950 border border-slate-800 flex items-center justify-between gap-2';
+                row.className = 'p-2.5 rounded-2xl bg-[#12101e] border border-white/10 flex items-center justify-between gap-2.5 shadow-sm';
                 row.innerHTML = `
-                    <div class="min-w-0">
-                        <p class="text-xs font-black text-white truncate">${acc.user} <span class="text-slate-400 font-mono">/ ${acc.pass}</span></p>
-                        <p class="text-[10px] text-emerald-400 font-bold uppercase">${acc.exp === 'never' ? 'Never • Sin caducidad' : acc.exp} • ${acc.conn}</p>
+                    <div class="flex items-center gap-2.5 min-w-0">
+                        <div class="w-8 h-8 rounded-full bg-gradient-to-br ${avatarGrad} shrink-0 shadow"></div>
+                        <div class="min-w-0">
+                            <p class="text-xs font-extrabold text-white truncate">${acc.user}</p>
+                            <p class="text-[10px] text-slate-400 font-mono truncate">Clave: ${acc.pass}</p>
+                        </div>
                     </div>
-                    <div class="flex items-center gap-1 shrink-0">
-                        <button type="button" onclick="copyTextFallback('${acc.url}'); showToast('Enlace copiado');" class="px-2 py-1 rounded-lg bg-sky-600/20 text-sky-300 text-[10px] font-bold cursor-pointer">
+                    <div class="flex items-center gap-1.5 shrink-0">
+                        <span class="px-2.5 py-0.5 rounded-full border ${pillStyle} text-[10px] font-bold">
+                            ${acc.exp === 'never' ? 'Premium' : acc.exp}
+                        </span>
+                        <button type="button" onclick="copyTextFallback('${acc.url}'); showToast('Enlace copiado');" class="px-2 py-1 rounded-lg bg-white/5 hover:bg-purple-600/40 text-purple-200 text-[10px] font-bold cursor-pointer transition">
                             Copiar
                         </button>
-                        <button type="button" onclick="deleteClientAccount(${idx})" class="px-2 py-1 rounded-lg bg-red-600/20 text-red-300 text-[10px] font-bold cursor-pointer">
+                        <button type="button" onclick="deleteClientAccount(${idx})" class="px-2 py-1 rounded-lg bg-red-500/15 hover:bg-red-600 text-red-300 hover:text-white text-[10px] font-bold cursor-pointer transition">
                             <i class="fa-solid fa-trash"></i>
                         </button>
                     </div>
@@ -598,13 +616,13 @@ https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8</textarea>
             listEl.innerHTML = '';
             filtered.slice(0, 100).forEach((ch) => {
                 const statusBadge = ch.status === 'online'
-                    ? '<span class="px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 text-[9px] font-black">● ESTABLE</span>'
+                    ? '<span class="px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 text-[9px] font-black">● ESTABLE</span>'
                     : ch.status === 'offline'
-                        ? '<span class="px-1.5 py-0.5 rounded bg-red-500/20 text-red-300 text-[9px] font-black">● CAÍDO</span>'
-                        : '<span class="px-1.5 py-0.5 rounded bg-slate-800 text-slate-400 text-[9px] font-bold">M3U8</span>';
+                        ? '<span class="px-2 py-0.5 rounded-full bg-red-500/20 text-red-300 text-[9px] font-black">● CAÍDO</span>'
+                        : '<span class="px-2 py-0.5 rounded-full bg-purple-500/20 text-purple-200 text-[9px] font-bold">M3U8</span>';
 
                 const card = document.createElement('div');
-                card.className = 'p-2.5 rounded-2xl bg-slate-950 border border-slate-800 flex flex-col gap-1.5';
+                card.className = 'p-2.5 rounded-2xl bg-[#12101e] border border-white/10 hover:border-purple-400/40 flex flex-col gap-1.5 transition';
                 card.innerHTML = `
                     <div class="flex items-center justify-between gap-2">
                         <p class="text-xs font-extrabold text-white truncate">${ch.title}</p>
@@ -612,11 +630,11 @@ https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8</textarea>
                     </div>
                     <p class="text-[10px] font-mono text-slate-500 truncate">${ch.url}</p>
                     <div class="flex items-center gap-1.5 pt-0.5">
-                        <button type="button" class="btn-test flex-1 py-1.5 rounded-xl bg-sky-600/20 hover:bg-sky-600 text-sky-300 hover:text-white text-[11px] font-black cursor-pointer transition">
+                        <button type="button" class="btn-test flex-1 py-1.5 rounded-xl bg-purple-500/20 hover:bg-purple-600 text-purple-200 hover:text-white text-[11px] font-black cursor-pointer transition">
                             <i class="fa-solid fa-play mr-1"></i>Probar
                         </button>
-                        <button type="button" class="btn-add flex-1 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] font-black cursor-pointer transition">
-                            <i class="fa-solid fa-plus mr-1"></i>Agregar a Lista
+                        <button type="button" class="btn-add neon-cta-btn flex-1 py-1.5 rounded-xl text-white text-[11px] font-black cursor-pointer transition">
+                            <i class="fa-solid fa-plus mr-1"></i>Agregar
                         </button>
                     </div>
                 `;
