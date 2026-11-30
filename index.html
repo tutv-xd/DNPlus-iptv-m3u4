@@ -160,11 +160,11 @@
                 </div>
 
                 <div>
-                    <label class="block text-[10px] font-bold text-slate-400 mb-1">Tu Servidor Base (o Link Raw de Pastebin/GitHub)</label>
+                    <label class="block text-[10px] font-bold text-slate-400 mb-1">Tu Servidor Base (tu web GitHub Pages o Raw M3U)</label>
                     <input
                         id="accBaseUrl"
                         type="url"
-                        value="https://dnplus-canal5.tv/get.php"
+                        value="https://tutv-xd.github.io/DNPlus-iptv-m3u4/"
                         oninput="updateAccountLink()"
                         class="w-full bg-slate-950 border border-slate-800 focus:border-sky-500 rounded-xl px-3 py-2 text-xs text-sky-300 outline-none"
                     >
@@ -193,13 +193,21 @@
                         </button>
                         <button
                             type="button"
-                            onclick="saveClientAccount()"
-                            class="py-2 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-black text-xs flex items-center justify-center gap-1.5 cursor-pointer transition"
+                            onclick="downloadAccountM3uFile()"
+                            class="py-2 px-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-xs flex items-center justify-center gap-1.5 cursor-pointer transition"
                         >
-                            <i class="fa-solid fa-user-plus"></i>
-                            <span>Guardar Cuenta</span>
+                            <i class="fa-solid fa-file-arrow-down"></i>
+                            <span>Bajar .M3U Cuenta</span>
                         </button>
                     </div>
+                    <button
+                        type="button"
+                        onclick="saveClientAccount()"
+                        class="w-full py-2 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-black text-xs flex items-center justify-center gap-1.5 cursor-pointer transition"
+                    >
+                        <i class="fa-solid fa-user-plus"></i>
+                        <span>Guardar Cuenta en Panel</span>
+                    </button>
                 </div>
 
                 <!-- Cuentas Creadas Guardadas -->
@@ -427,10 +435,10 @@ https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8</textarea>
             const pass = encodeURIComponent(document.getElementById('accPass').value.trim() || '1234');
             const exp = document.getElementById('accExpiry').value;
             const conn = document.getElementById('accMaxConn').value;
-            const base = document.getElementById('accBaseUrl').value.trim() || 'https://dnplus-canal5.tv/get.php';
+            const base = document.getElementById('accBaseUrl').value.trim() || 'https://tutv-xd.github.io/DNPlus-iptv-m3u4/';
 
             const sep = base.includes('?') ? '&' : '?';
-            const fullUrl = `${base}${sep}username=${user}&password=${pass}&type=m3u_plus&output=ts&exp=${exp}&conn=${conn}`;
+            const fullUrl = `${base}${sep}username=${user}&password=${pass}&type=m3u_plus&output=m3u8&exp=${exp}&conn=${conn}`;
             document.getElementById('generatedM3uUrl').value = fullUrl;
 
             const pill = document.getElementById('accStatusPill');
@@ -442,7 +450,14 @@ https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8</textarea>
         function copyGeneratedLink() {
             const val = document.getElementById('generatedM3uUrl').value;
             copyTextFallback(val);
-            showToast('Enlace M3U con usuario y clave copiado');
+            showToast('Enlace M3U Plus copiado (listo para IPTV)');
+        }
+
+        function downloadAccountM3uFile() {
+            const user = (document.getElementById('accUser').value.trim() || 'dnplus').replace(/[^a-zA-Z0-9_-]/g, '_');
+            const raw = buildUniversalExtM3uString();
+            triggerM3uDownload(raw, `${user}_iptv_dnplus.m3u`);
+            showToast(`Archivo ${user}_iptv_dnplus.m3u descargado`);
         }
 
         function saveClientAccount() {
@@ -655,15 +670,33 @@ https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8</textarea>
         }
 
         // --- 3. CONSTRUCTOR Y EDITOR #EXTM3U ---
-        function buildExtM3uString() {
-            const lines = ['#EXTM3U'];
-            myPlaylist.forEach((ch) => {
-                const safeTitle = String(ch.title || 'Canal').replace(/[\r\n,]+/g, ' ').trim();
-                const safeGroup = String(ch.group || 'TV en Vivo').replace(/"/g, '');
-                lines.push(`#EXTINF:-1 tvg-name="${safeTitle}" group-title="${safeGroup}",${safeTitle}`);
+        function buildUniversalExtM3uString() {
+            const lines = ['#EXTM3U x-tvg-url=""'];
+            myPlaylist.forEach((ch, idx) => {
+                const safeTitle = String(ch.title || `Canal ${idx + 1}`).replace(/[\r\n,]+/g, ' ').trim();
+                const safeGroup = String(ch.group || 'TV en Vivo').replace(/"/g, '').trim();
+                const tvgId = safeTitle.toLowerCase().replace(/[^a-z0-9]+/g, '');
+                lines.push(`#EXTINF:-1 tvg-id="${tvgId}" tvg-name="${safeTitle}" tvg-logo="https://i.postimg.cc/LXRZWmVc/Picsart-26-11-16-18-48-31-391.jpg" group-title="${safeGroup}",${safeTitle}`);
                 lines.push(String(ch.url || '').trim());
             });
-            return lines.join('\n');
+            return lines.join('\r\n');
+        }
+
+        function buildExtM3uString() {
+            return buildUniversalExtM3uString();
+        }
+
+        function triggerM3uDownload(rawContent, filename) {
+            const cleanContent = rawContent.endsWith('\r\n') ? rawContent : rawContent + '\r\n';
+            const blob = new Blob([cleanContent], { type: 'application/vnd.apple.mpegurl;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = filename;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            setTimeout(() => URL.revokeObjectURL(url), 1500);
         }
 
         function saveAndRenderPlaylist() {
@@ -703,17 +736,25 @@ https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8</textarea>
         }
 
         function downloadM3uFile() {
-            const raw = document.getElementById('extm3uCodeBox')?.value || buildExtM3uString();
-            const blob = new Blob([raw + '\n'], { type: 'audio/x-mpegurl;charset=utf-8' });
-            const url = URL.createObjectURL(blob);
-            const a = document.createElement('a');
-            a.href = url;
-            a.download = 'dnplus-lista-estable.m3u';
-            document.body.appendChild(a);
-            a.click();
-            document.body.removeChild(a);
-            setTimeout(() => URL.revokeObjectURL(url), 1500);
+            const raw = document.getElementById('extm3uCodeBox')?.value || buildUniversalExtM3uString();
+            triggerM3uDownload(raw, 'dnplus-lista-estable.m3u');
             showToast('Archivo dnplus-lista-estable.m3u descargado');
+        }
+
+        function handleDirectM3uQueryMode() {
+            const params = new URLSearchParams(window.location.search);
+            const reqUser = params.get('username') || params.get('user');
+            const reqPass = params.get('password') || params.get('pass');
+            const reqType = params.get('type');
+            if (!reqUser && !reqPass && reqType !== 'm3u_plus') return;
+
+            const validAcc = savedAccounts.find((a) => a.user === reqUser && a.pass === reqPass);
+            const expParam = params.get('exp') || (validAcc ? validAcc.exp : 'never');
+            if (expParam === 'expired') return;
+
+            const rawM3u = buildUniversalExtM3uString();
+            const safeName = (reqUser || 'dnplus').replace(/[^a-zA-Z0-9_-]/g, '_');
+            triggerM3uDownload(rawM3u, `${safeName}_dnplus.m3u`);
         }
 
         window.addEventListener('DOMContentLoaded', () => {
@@ -727,6 +768,7 @@ https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8</textarea>
             updateAccountLink();
             renderSavedAccounts();
             saveAndRenderPlaylist();
+            handleDirectM3uQueryMode();
             loadPresetRepo('py');
         });
     </script>
