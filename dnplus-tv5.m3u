@@ -1,0 +1,43 @@
+#EXTM3U x-tvg-url=""
+#EXTINF:-1 tvg-id="weatherspy_mexico_720p_" tvg-name="WeatherSpy (Mexico) (720p)" tvg-logo="https://i.postimg.cc/LXRZWmVc/Picsart-26-11-16-18-48-31-391.jpg" group-title="Weather",WeatherSpy (Mexico) (720p)
+https://jukin-weatherspy-2-mx.samsung.wurl.tv/playlist.m3u8
+#EXTINF:-1 tvg-id="lifetime_latin_america_mexico_1080p_" tvg-name="Lifetime Latin America Mexico (1080p)" tvg-logo="https://i.postimg.cc/LXRZWmVc/Picsart-26-11-16-18-48-31-391.jpg" group-title="Entertainment",Lifetime Latin America Mexico (1080p)
+https://streaming.onnethn.com/LIFETIME/index.m3u8
+#EXTINF:-1 tvg-id="todo_novelas_1080p_" tvg-name="Todo Novelas (1080p)" tvg-logo="https://i.postimg.cc/LXRZWmVc/Picsart-26-11-16-18-48-31-391.jpg" group-title="Series",Todo Novelas (1080p)
+https://dtsszjrztq9ti.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-yshah5p4v45g1/ToDoNovelas_ES.m3u8
+#EXTINF:-1 tvg-id="rcn_novelas_1080p_" tvg-name="RCN Novelas (1080p)" tvg-logo="https://i.postimg.cc/LXRZWmVc/Picsart-26-11-16-18-48-31-391.jpg" group-title="Entertainment",RCN Novelas (1080p)
+https://cdnlive.klicgo.net/rcnnovelas/live/playlist.m3u8
+#EXTINF:-1 tvg-id="oasis_tv_colombia_720p_not_24_7_" tvg-name="Oasis TV (Colombia) (720p) [Not 24/7]" tvg-logo="https://i.postimg.cc/LXRZWmVc/Picsart-26-11-16-18-48-31-391.jpg" group-title="Religious",Oasis TV (Colombia) (720p) [Not 24/7]
+https://5e85d90130e77.streamlock.net/6020/6020/playlist.m3u8
+#EXTINF:-1 tvg-id="teleangol_radio_720p_" tvg-name="Teleangol Radio (720p)" tvg-logo="https://i.postimg.cc/LXRZWmVc/Picsart-26-11-16-18-48-31-391.jpg" group-title="Music",Teleangol Radio (720p)
+https://pantera1-100gb-cl-movistar.dps.live/teleangolradio/teleangolradio.smil/playlist.m3u8
+#EXTINF:-1 tvg-id="teleangol_720p_" tvg-name="Teleangol (720p)" tvg-logo="https://i.postimg.cc/LXRZWmVc/Picsart-26-11-16-18-48-31-391.jpg" group-title="General",Teleangol (720p)
+https://pantera1-100gb-cl-movistar.dps.live/teleangol/teleangol.smil/playlist.m3u8
+#EXTINF:-1 tvg-id="tv_golfo_uraba" tvg-name="TV Golfo Uraba" tvg-logo="https://i.postimg.cc/LXRZWmVc/Picsart-26-11-16-18-48-31-391.jpg" group-title="Entertainment",TV Golfo Uraba
+https://stmv7.voxtvhd.com.br/golfo/golfo/playlist.m3u8
+#EXTINF:-1 tvg-id="dnplus_tv_canal_5" tvg-name="DNPlus TV Canal 5" tvg-logo="https://i.postimg.cc/LXRZWmVc/Picsart-26-11-16-18-48-31-391.jpg" group-title="TV en Vivo",DNPlus TV Canal 5
+https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8
+#EXTINF:-1 tvg-id="alcance_fm_play_tv" tvg-name="Alcance FM PLAY TV" tvg-logo="https://i.postimg.cc/LXRZWmVc/Picsart-26-11-16-18-48-31-391.jpg" group-title="Music",Alcance FM PLAY TV
+https://video.wilohosting.com:19360/alcancefmtv/alcancefmtv.m3u8
+#EXTINF:-1 tvg-id="america_paraguay_1080p_" tvg-name="America Paraguay (1080p)" tvg-logo="https://i.postimg.cc/LXRZWmVc/Picsart-26-11-16-18-48-31-391.jpg" group-title="General",America Paraguay (1080p)
+https://america-live.argosworkspace.com/america/index.m3u8
+#EXTINF:-1 tvg-id="bruno_masi_tv_720p_" tvg-name="Bruno Masi TV (720p)" tvg-logo="https://i.postimg.cc/LXRZWmVc/Picsart-26-11-16-18-48-31-391.jpg" group-title="General",Bruno Masi TV (720p)
+https://rds3.desdeparaguay.net/brunomasitv/brunomasitv/playlist.m3u8
+#EXTINF:-1 tvg-id="e40_1080p_" tvg-name="E40 (1080p)" tvg-logo="https://i.postimg.cc/LXRZWmVc/Picsart-26-11-16-18-48-31-391.jpg" group-title="Music",E40 (1080p)
+https://copacotf.desdeparaguay.net/e40tv/e40tv_py_alta/playlist.m3u8?admin=tvaccion
+#EXTINF:-1 tvg-id="e40_1080p_" tvg-name="E40 (1080p)" tvg-logo="https://i.postimg.cc/LXRZWmVc/Picsart-26-11-16-18-48-31-391.jpg" group-title="Music",E40 (1080p)
+https://copacotf.desdeparaguay.net/e40tv/e40tv_py_alta/playlist.m3u8?admin=tvaccion
+#EXTINF:-1 tvg-id="espn_4_latin_america_1080p_" tvg-name="ESPN 4 Latin America (1080p)" tvg-logo="https://i.postimg.cc/LXRZWmVc/Picsart-26-11-16-18-48-31-391.jpg" group-title="Sports",ESPN 4 Latin America (1080p)
+https://360tv-live1.boldmss.com/ESPN_4/ESPN_4.isml/ESPN_4.m3u8
+#EXTINF:-1 tvg-id="trece_py" tvg-name="Trece py" tvg-logo="https://i.postimg.cc/LXRZWmVc/Picsart-26-11-16-18-48-31-391.jpg" group-title="TV en Vivo",Trece py
+http://45.184.109.10/live/69393EAE6ADBC65A68F942022362A202/82.m3u8
+#EXTINF:-1 tvg-id="tigo_sports_1" tvg-name="Tigo sports 1" tvg-logo="https://i.postimg.cc/LXRZWmVc/Picsart-26-11-16-18-48-31-391.jpg" group-title="TV en Vivo",Tigo sports 1
+http://45.134.141.161:2200/ARG/Tigo_Sports/tracks-v1a1/mono.m3u8
+#EXTINF:-1 tvg-id="a24_paraguay_1080p_" tvg-name="A24 Paraguay (1080p)" tvg-logo="https://i.postimg.cc/LXRZWmVc/Picsart-26-11-16-18-48-31-391.jpg" group-title="News",A24 Paraguay (1080p)
+https://a24-live.argosworkspace.com/a24/index.m3u8
+#EXTINF:-1 tvg-id="espn_3_latin_america_1080p_" tvg-name="ESPN 3 Latin America (1080p)" tvg-logo="https://i.postimg.cc/LXRZWmVc/Picsart-26-11-16-18-48-31-391.jpg" group-title="Sports",ESPN 3 Latin America (1080p)
+https://360tv-live1.boldmss.com/ESPN_3/ESPN_3.isml/ESPN_3.m3u8
+#EXTINF:-1 tvg-id="espn_4_latin_america_1080p_" tvg-name="ESPN 4 Latin America (1080p)" tvg-logo="https://i.postimg.cc/LXRZWmVc/Picsart-26-11-16-18-48-31-391.jpg" group-title="Sports",ESPN 4 Latin America (1080p)
+https://360tv-live1.boldmss.com/ESPN_4/ESPN_4.isml/ESPN_4.m3u8
+#EXTINF:-1 tvg-id="espn_6_latin_america_1080p_" tvg-name="ESPN 6 Latin America (1080p)" tvg-logo="https://i.postimg.cc/LXRZWmVc/Picsart-26-11-16-18-48-31-391.jpg" group-title="Sports",ESPN 6 Latin America (1080p)
+https://360tv-live1.boldmss.com/ESPN_6/ESPN_6.isml/ESPN_6.m3u8
