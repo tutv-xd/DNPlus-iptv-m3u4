@@ -181,7 +181,7 @@
                         id="accBaseUrl"
                         type="url"
                         value="https://tutv-xd.github.io/DNPlus-iptv-m3u4/"
-                        oninput="updateAccountLink()"
+                        oninput="updateAccountLink(); refreshEncodedM3u8Url();"
                         class="w-full bg-[#07050f] border border-purple-500/25 focus:border-fuchsia-400 rounded-xl px-3 py-2 text-xs text-fuchsia-300 outline-none"
                     >
                 </div>
@@ -195,8 +195,8 @@
                     <input
                         id="generatedM3uUrl"
                         type="text"
-                        readonly
-                        class="w-full bg-[#120f22] border border-purple-500/20 rounded-xl px-2.5 py-2 text-[11px] font-mono text-emerald-300 outline-none"
+                        placeholder="Aquí aparecerá tu URL .M3U generado..."
+                        class="w-full bg-[#120f22] border border-purple-500/20 focus:border-fuchsia-400 rounded-xl px-2.5 py-2 text-[11px] font-mono text-emerald-300 outline-none"
                     >
                     <p class="text-[10px] text-slate-400 leading-snug">
                         Descarga <strong id="hintM3uFilename" class="text-white">dnplus_vip.m3u</strong> y súbelo a tu repo GitHub <code class="text-fuchsia-300">DNPlus-iptv-m3u4</code>: ese enlace corto terminado en <strong>.m3u</strong> funciona en cualquier IPTV.
@@ -237,7 +237,7 @@
                     </button>
                 </div>
 
-                <!-- Cuentas Creadas Guardadas (Estilo Tarjetas Modernas como la Captura) -->
+                <!-- Cuentas Creadas Guardadas -->
                 <div class="flex flex-col gap-1.5 pt-1 border-t border-purple-500/20">
                     <span class="text-[10px] font-black text-slate-400 uppercase">Cuentas Activas Guardadas (<span id="savedAccountsCount">0</span>)</span>
                     <div id="savedAccountsList" class="flex flex-col gap-2 max-h-44 overflow-y-auto pr-1 custom-scroll"></div>
@@ -279,22 +279,62 @@
                         <span>Decodificar (Leer)</span>
                     </button>
                 </div>
-                <div class="bg-[#080612] border border-purple-500/20 rounded-xl p-2.5 flex items-center justify-between gap-2">
-                    <input
-                        id="base64OutputBox"
-                        type="text"
-                        readonly
-                        placeholder="Aquí aparecerá el resultado..."
-                        class="w-full bg-transparent text-xs font-mono text-emerald-300 outline-none"
-                    >
-                    <button
-                        type="button"
-                        onclick="copyBase64Output()"
-                        class="px-3 py-1.5 rounded-lg bg-purple-500/25 hover:bg-fuchsia-600 text-white text-[11px] font-black shrink-0 cursor-pointer transition"
-                    >
-                        Copiar
-                    </button>
+
+                <!-- Resultado Base64 Puro -->
+                <div class="bg-[#080612] border border-purple-500/20 rounded-xl p-2.5 flex flex-col gap-1">
+                    <span class="text-[9px] font-black text-slate-400 uppercase">Código Base64 Generado</span>
+                    <div class="flex items-center justify-between gap-2">
+                        <input
+                            id="base64OutputBox"
+                            type="text"
+                            readonly
+                            placeholder="Aquí aparecerá el código Base64..."
+                            class="w-full bg-transparent text-xs font-mono text-emerald-300 outline-none"
+                        >
+                        <button
+                            type="button"
+                            onclick="copyBase64Output()"
+                            class="px-3 py-1.5 rounded-lg bg-purple-500/25 hover:bg-fuchsia-600 text-white text-[11px] font-black shrink-0 cursor-pointer transition"
+                        >
+                            Copiar
+                        </button>
+                    </div>
                 </div>
+
+                <!-- URL .M3U8 Generado con Base64 Listo para Copiar, Usar y Guardado -->
+                <div class="bg-[#080612] border border-emerald-500/40 rounded-2xl p-2.5 flex flex-col gap-1.5">
+                    <div class="flex items-center justify-between gap-1">
+                        <span class="text-[10px] font-black text-emerald-300 uppercase flex items-center gap-1">
+                            <i class="fa-solid fa-link"></i> URL .M3U8 Base64 Listo (Guardado)
+                        </span>
+                        <span class="text-[9px] px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 font-bold">Persistente</span>
+                    </div>
+                    <input
+                        id="generatedBase64M3u8Url"
+                        type="text"
+                        placeholder="Aquí se formará tu enlace .m3u8 codificado en Base64..."
+                        class="w-full bg-[#120f22] border border-emerald-500/30 focus:border-emerald-400 rounded-xl px-2.5 py-2 text-[11px] font-mono text-emerald-300 outline-none"
+                    >
+                    <div class="grid grid-cols-2 gap-1.5">
+                        <button
+                            type="button"
+                            onclick="copyGeneratedBase64M3u8Url()"
+                            class="py-1.5 px-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-black text-[11px] flex items-center justify-center gap-1 cursor-pointer transition"
+                        >
+                            <i class="fa-solid fa-copy"></i>
+                            <span>Copiar URL .M3U8</span>
+                        </button>
+                        <button
+                            type="button"
+                            onclick="addGeneratedBase64UrlToStudioList()"
+                            class="py-1.5 px-2.5 rounded-xl bg-violet-600 hover:bg-violet-500 text-white font-black text-[11px] flex items-center justify-center gap-1 cursor-pointer transition"
+                        >
+                            <i class="fa-solid fa-plus"></i>
+                            <span>Usar en Mi Lista</span>
+                        </button>
+                    </div>
+                </div>
+
                 <div class="grid grid-cols-2 gap-2">
                     <button
                         type="button"
@@ -501,6 +541,8 @@ https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8</textarea>
     <script>
         const STUDIO_LIST_KEY = 'dnplus_studio_m3u_list_v1';
         const STUDIO_ACCOUNTS_KEY = 'dnplus_studio_accounts_v1';
+        const STUDIO_LINK_CONFIG_KEY = 'dnplus_studio_link_config_v1';
+        const STUDIO_BASE64_SAVED_KEY = 'dnplus_studio_base64_saved_v1';
 
         let myPlaylist = [
             {
@@ -551,6 +593,35 @@ https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8</textarea>
             document.body.removeChild(temp);
         }
 
+        function saveBase64State() {
+            try {
+                localStorage.setItem(STUDIO_BASE64_SAVED_KEY, JSON.stringify({
+                    rawInput: document.getElementById('base64InputBox')?.value || '',
+                    base64Code: document.getElementById('base64OutputBox')?.value || '',
+                    formattedM3u8Url: document.getElementById('generatedBase64M3u8Url')?.value || ''
+                }));
+            } catch (e) {}
+        }
+
+        function refreshEncodedM3u8Url(customFormattedUrl = null) {
+            const code = document.getElementById('base64OutputBox')?.value.trim() || '';
+            const outUrlEl = document.getElementById('generatedBase64M3u8Url');
+            if (!outUrlEl) return;
+
+            if (typeof customFormattedUrl === 'string' && customFormattedUrl.trim() !== '') {
+                outUrlEl.value = customFormattedUrl.trim();
+                saveBase64State();
+                return;
+            }
+
+            if (!code) return;
+            let base = (document.getElementById('accBaseUrl')?.value.trim() || 'https://tutv-xd.github.io/DNPlus-iptv-m3u4/');
+            base = base.replace(/index\.html$/i, '');
+            if (!base.endsWith('/')) base += '/';
+            outUrlEl.value = `${base}index.html?u=${encodeURIComponent(code)}&f=.m3u8`;
+            saveBase64State();
+        }
+
         function convertToBase64() {
             const raw = document.getElementById('base64InputBox')?.value.trim() || '';
             const out = document.getElementById('base64OutputBox');
@@ -561,7 +632,8 @@ https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8</textarea>
             try {
                 const encoded = btoa(unescape(encodeURIComponent(raw)));
                 out.value = encoded;
-                showToast('Convertido a Base64 listo para copiar');
+                refreshEncodedM3u8Url();
+                showToast('URL .M3U8 Base64 generado y guardado');
             } catch (e) {
                 showToast('No se pudo codificar el texto');
             }
@@ -575,7 +647,6 @@ https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8</textarea>
                 return;
             }
             try {
-                // Si viene dentro de una URL tipo ?u=aHR0cHM..., extrae solo el valor Base64
                 const paramMatch = raw.match(/[?&](?:u|url|link|stream)=([A-Za-z0-9+/=%_-]+)/i);
                 if (paramMatch && paramMatch[1]) {
                     raw = decodeURIComponent(paramMatch[1]);
@@ -583,6 +654,15 @@ https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8</textarea>
                 const normalized = raw.replace(/-/g, '+').replace(/_/g, '/');
                 const decoded = decodeURIComponent(escape(atob(normalized)));
                 out.value = decoded;
+                if (/^https?:\/\//i.test(decoded)) {
+                    const reEncoded = btoa(unescape(encodeURIComponent(decoded)));
+                    let base = (document.getElementById('accBaseUrl')?.value.trim() || 'https://tutv-xd.github.io/DNPlus-iptv-m3u4/');
+                    base = base.replace(/index\.html$/i, '');
+                    if (!base.endsWith('/')) base += '/';
+                    const outUrlEl = document.getElementById('generatedBase64M3u8Url');
+                    if (outUrlEl) outUrlEl.value = `${base}index.html?u=${encodeURIComponent(reEncoded)}&f=.m3u8`;
+                }
+                saveBase64State();
                 showToast('Enlace decodificado con éxito');
             } catch (e) {
                 showToast('El texto ingresado no es un Base64 válido');
@@ -593,7 +673,29 @@ https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8</textarea>
             const val = document.getElementById('base64OutputBox')?.value || '';
             if (!val) return;
             copyToClipboardSafe(val);
-            showToast('Resultado Base64 copiado');
+            showToast('Código Base64 copiado');
+        }
+
+        function copyGeneratedBase64M3u8Url() {
+            const val = document.getElementById('generatedBase64M3u8Url')?.value.trim() || '';
+            if (!val) {
+                showToast('Primero codifica un enlace para generar su URL');
+                return;
+            }
+            copyToClipboardSafe(val);
+            showToast('URL .M3U8 Base64 copiado listo para usar');
+        }
+
+        function addGeneratedBase64UrlToStudioList() {
+            const formattedUrl = document.getElementById('generatedBase64M3u8Url')?.value.trim() || '';
+            if (!formattedUrl) {
+                showToast('Primero genera el URL .M3U8 Base64');
+                return;
+            }
+            const title = 'Canal Base64 DNPlus';
+            myPlaylist.unshift({ title, group: 'TV en Vivo', url: formattedUrl });
+            saveAndRenderPlaylist();
+            showToast('URL .M3U8 Base64 agregado a tu lista');
         }
 
         function resolveDecodedStreamUrl() {
@@ -624,26 +726,26 @@ https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8</textarea>
                 showToast('Primero decodifica o pega un enlace válido');
                 return;
             }
-            myPlaylist.unshift({
-                title: 'Canal Base64 DNPlus',
-                group: 'TV en Vivo',
-                url
-            });
+            const title = 'Canal Base64 DNPlus';
+            myPlaylist.unshift({ title, group: 'TV en Vivo', url });
             saveAndRenderPlaylist();
-            showToast('Enlace agregado a tu lista #EXTM3U');
+            showToast(`Agregado a tu lista: ${title}`);
         }
 
-        function updateAccountLink() {
+        function updateAccountLink(forceCustomUrl = null) {
             const rawUser = (document.getElementById('accUser')?.value.trim() || 'dnplus_vip');
             const safeUser = rawUser.replace(/[^a-zA-Z0-9_-]/g, '_').toLowerCase();
             const exp = document.getElementById('accExpiry')?.value || 'never';
+            const maxConn = document.getElementById('accMaxConn')?.value || 'unlimited';
             let base = (document.getElementById('accBaseUrl')?.value.trim() || 'https://tutv-xd.github.io/DNPlus-iptv-m3u4/');
             base = base.replace(/index\.html$/i, '');
             if (!base.endsWith('/')) {
                 base += '/';
             }
             const fileName = `${safeUser}.m3u`;
-            const fullUrl = `${base}${fileName}`;
+            const fullUrl = typeof forceCustomUrl === 'string' && forceCustomUrl.trim() !== ''
+                ? forceCustomUrl.trim()
+                : `${base}${fileName}`;
             const out = document.getElementById('generatedM3uUrl');
             const pill = document.getElementById('accStatusPill');
             const hintEl = document.getElementById('hintM3uFilename');
@@ -652,6 +754,17 @@ https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8</textarea>
             if (pill) {
                 pill.textContent = exp === 'never' ? 'EXP: NEVER (ILIMITADO)' : `EXP: ${exp.toUpperCase()}`;
             }
+
+            try {
+                localStorage.setItem(STUDIO_LINK_CONFIG_KEY, JSON.stringify({
+                    user: document.getElementById('accUser')?.value || 'dnplus_vip',
+                    pass: document.getElementById('accPass')?.value || '202655',
+                    exp,
+                    maxConn,
+                    baseUrl: document.getElementById('accBaseUrl')?.value || base,
+                    generatedUrl: fullUrl
+                }));
+            } catch (e) {}
         }
 
         function generateRandomCreds() {
@@ -1016,12 +1129,6 @@ https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8</textarea>
 
         function downloadM3uFile() {
             const raw = document.getElementById('extm3uCodeBox')?.value || buildUniversalExtM3uString();
-            triggerM3uDownload(raw, 'lista.m3u');
-            showToast('Archivo lista.m3u descargado');
-        }
-
-        function downloadM3uFile() {
-            const raw = document.getElementById('extm3uCodeBox')?.value || buildUniversalExtM3uString();
             triggerM3uDownload(raw, 'dnplus-lista-estable.m3u');
             showToast('Archivo dnplus-lista-estable.m3u descargado');
         }
@@ -1036,6 +1143,23 @@ https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8</textarea>
 
         function handleDirectM3uQueryMode() {
             const params = new URLSearchParams(window.location.search);
+            const encodedStreamParam = params.get('u');
+            if (encodedStreamParam) {
+                try {
+                    const normalized = encodedStreamParam.replace(/-/g, '+').replace(/_/g, '/');
+                    const realStreamUrl = decodeURIComponent(escape(atob(normalized)));
+                    if (/^https?:\/\//i.test(realStreamUrl)) {
+                        const inputBox = document.getElementById('base64InputBox');
+                        const outBox = document.getElementById('base64OutputBox');
+                        if (inputBox) inputBox.value = realStreamUrl;
+                        if (outBox) outBox.value = encodedStreamParam;
+                        refreshEncodedM3u8Url();
+                        testStreamInMonitor({ title: 'Canal Base64 DNPlus', url: realStreamUrl, status: 'unknown' });
+                        return;
+                    }
+                } catch (e) {}
+            }
+
             const reqUser = params.get('username') || params.get('user');
             const reqPass = params.get('password') || params.get('pass');
             const reqType = params.get('type');
@@ -1063,9 +1187,42 @@ https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8</textarea>
                 if (Array.isArray(savedList) && savedList.length > 0) myPlaylist = savedList;
                 const savedAcc = JSON.parse(localStorage.getItem(STUDIO_ACCOUNTS_KEY) || 'null');
                 if (Array.isArray(savedAcc)) savedAccounts = savedAcc;
-            } catch (e) {}
+                const savedLinkCfg = JSON.parse(localStorage.getItem(STUDIO_LINK_CONFIG_KEY) || 'null');
+                if (savedLinkCfg && typeof savedLinkCfg === 'object') {
+                    if (savedLinkCfg.user && document.getElementById('accUser')) document.getElementById('accUser').value = savedLinkCfg.user;
+                    if (savedLinkCfg.pass && document.getElementById('accPass')) document.getElementById('accPass').value = savedLinkCfg.pass;
+                    if (savedLinkCfg.exp && document.getElementById('accExpiry')) document.getElementById('accExpiry').value = savedLinkCfg.exp;
+                    if (savedLinkCfg.maxConn && document.getElementById('accMaxConn')) document.getElementById('accMaxConn').value = savedLinkCfg.maxConn;
+                    if (savedLinkCfg.baseUrl && document.getElementById('accBaseUrl')) document.getElementById('accBaseUrl').value = savedLinkCfg.baseUrl;
+                    updateAccountLink(savedLinkCfg.generatedUrl || null);
+                } else {
+                    updateAccountLink();
+                }
 
-            updateAccountLink();
+                const savedB64 = JSON.parse(localStorage.getItem(STUDIO_BASE64_SAVED_KEY) || 'null');
+                if (savedB64 && typeof savedB64 === 'object') {
+                    if (savedB64.rawInput && document.getElementById('base64InputBox')) document.getElementById('base64InputBox').value = savedB64.rawInput;
+                    if (savedB64.base64Code && document.getElementById('base64OutputBox')) document.getElementById('base64OutputBox').value = savedB64.base64Code;
+                    if (savedB64.formattedM3u8Url && document.getElementById('generatedBase64M3u8Url')) document.getElementById('generatedBase64M3u8Url').value = savedB64.formattedM3u8Url;
+                }
+            } catch (e) {
+                updateAccountLink();
+            }
+
+            const genInput = document.getElementById('generatedM3uUrl');
+            if (genInput) {
+                genInput.addEventListener('input', () => {
+                    updateAccountLink(genInput.value);
+                });
+            }
+
+            const genB64UrlInput = document.getElementById('generatedBase64M3u8Url');
+            if (genB64UrlInput) {
+                genB64UrlInput.addEventListener('input', () => {
+                    saveBase64State();
+                });
+            }
+
             renderSavedAccounts();
             saveAndRenderPlaylist();
             handleDirectM3uQueryMode();
