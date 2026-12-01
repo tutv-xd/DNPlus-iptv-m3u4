@@ -244,6 +244,77 @@
                 </div>
             </div>
 
+            <!-- Herramienta Conversor Base64 para Enlaces M3U / M3U8 (Celular y PC) -->
+            <div class="bg-[#0d0b18]/95 border border-purple-500/25 rounded-3xl p-4 flex flex-col gap-2.5 shadow-[0_16px_40px_rgba(0,0,0,0.65)]">
+                <div class="flex items-center justify-between">
+                    <h2 class="text-xs font-black text-fuchsia-300 uppercase tracking-wider flex items-center gap-1.5">
+                        <i class="fa-solid fa-lock text-pink-400"></i> Conversor Base64 (Celular / PC)
+                    </h2>
+                    <span class="text-[10px] px-2.5 py-0.5 rounded-full bg-fuchsia-500/20 text-fuchsia-200 font-bold">Encode / Decode</span>
+                </div>
+                <p class="text-[11px] text-slate-400 leading-snug">
+                    Pega un enlace <code class="text-purple-300">.m3u8</code> para ocultarlo en Base64 o pega un código Base64 para ver su enlace real.
+                </p>
+                <textarea
+                    id="base64InputBox"
+                    rows="2"
+                    placeholder="Pega aquí tu enlace https://...m3u8 o tu texto Base64..."
+                    class="w-full bg-[#07050f] border border-purple-500/25 focus:border-fuchsia-400 rounded-xl p-2.5 text-xs text-white placeholder-slate-500 outline-none resize-none"
+                ></textarea>
+                <div class="grid grid-cols-2 gap-2">
+                    <button
+                        type="button"
+                        onclick="convertToBase64()"
+                        class="py-2 px-3 rounded-xl bg-violet-600 hover:bg-violet-500 text-white font-black text-xs flex items-center justify-center gap-1.5 cursor-pointer transition"
+                    >
+                        <i class="fa-solid fa-shield-halved"></i>
+                        <span>Codificar (Base64)</span>
+                    </button>
+                    <button
+                        type="button"
+                        onclick="decodeFromBase64()"
+                        class="py-2 px-3 rounded-xl bg-pink-600 hover:bg-pink-500 text-white font-black text-xs flex items-center justify-center gap-1.5 cursor-pointer transition"
+                    >
+                        <i class="fa-solid fa-unlock"></i>
+                        <span>Decodificar (Leer)</span>
+                    </button>
+                </div>
+                <div class="bg-[#080612] border border-purple-500/20 rounded-xl p-2.5 flex items-center justify-between gap-2">
+                    <input
+                        id="base64OutputBox"
+                        type="text"
+                        readonly
+                        placeholder="Aquí aparecerá el resultado..."
+                        class="w-full bg-transparent text-xs font-mono text-emerald-300 outline-none"
+                    >
+                    <button
+                        type="button"
+                        onclick="copyBase64Output()"
+                        class="px-3 py-1.5 rounded-lg bg-purple-500/25 hover:bg-fuchsia-600 text-white text-[11px] font-black shrink-0 cursor-pointer transition"
+                    >
+                        Copiar
+                    </button>
+                </div>
+                <div class="grid grid-cols-2 gap-2">
+                    <button
+                        type="button"
+                        onclick="sendDecodedToTester()"
+                        class="py-2 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-black text-xs flex items-center justify-center gap-1.5 cursor-pointer transition"
+                    >
+                        <i class="fa-solid fa-play"></i>
+                        <span>Probar Enlace</span>
+                    </button>
+                    <button
+                        type="button"
+                        onclick="addDecodedToStudioList()"
+                        class="py-2 px-3 rounded-xl bg-fuchsia-600 hover:bg-fuchsia-500 text-white font-black text-xs flex items-center justify-center gap-1.5 cursor-pointer transition"
+                    >
+                        <i class="fa-solid fa-plus"></i>
+                        <span>Agregar a Lista</span>
+                    </button>
+                </div>
+            </div>
+
             <!-- Monitor Probador de Enlaces M3U8 -->
             <div class="bg-[#0d0b18]/95 border border-purple-500/25 rounded-3xl p-4 flex flex-col gap-2.5 shadow-[0_16px_40px_rgba(0,0,0,0.65)]">
                 <div class="flex items-center justify-between">
@@ -478,6 +549,88 @@ https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8</textarea>
             temp.select();
             try { document.execCommand('copy'); } catch (e) {}
             document.body.removeChild(temp);
+        }
+
+        function convertToBase64() {
+            const raw = document.getElementById('base64InputBox')?.value.trim() || '';
+            const out = document.getElementById('base64OutputBox');
+            if (!raw || !out) {
+                showToast('Escribe o pega un enlace primero');
+                return;
+            }
+            try {
+                const encoded = btoa(unescape(encodeURIComponent(raw)));
+                out.value = encoded;
+                showToast('Convertido a Base64 listo para copiar');
+            } catch (e) {
+                showToast('No se pudo codificar el texto');
+            }
+        }
+
+        function decodeFromBase64() {
+            let raw = document.getElementById('base64InputBox')?.value.trim() || '';
+            const out = document.getElementById('base64OutputBox');
+            if (!raw || !out) {
+                showToast('Pega un código Base64 primero');
+                return;
+            }
+            try {
+                // Si viene dentro de una URL tipo ?u=aHR0cHM..., extrae solo el valor Base64
+                const paramMatch = raw.match(/[?&](?:u|url|link|stream)=([A-Za-z0-9+/=%_-]+)/i);
+                if (paramMatch && paramMatch[1]) {
+                    raw = decodeURIComponent(paramMatch[1]);
+                }
+                const normalized = raw.replace(/-/g, '+').replace(/_/g, '/');
+                const decoded = decodeURIComponent(escape(atob(normalized)));
+                out.value = decoded;
+                showToast('Enlace decodificado con éxito');
+            } catch (e) {
+                showToast('El texto ingresado no es un Base64 válido');
+            }
+        }
+
+        function copyBase64Output() {
+            const val = document.getElementById('base64OutputBox')?.value || '';
+            if (!val) return;
+            copyToClipboardSafe(val);
+            showToast('Resultado Base64 copiado');
+        }
+
+        function resolveDecodedStreamUrl() {
+            let outVal = document.getElementById('base64OutputBox')?.value.trim() || '';
+            const inVal = document.getElementById('base64InputBox')?.value.trim() || '';
+            if (!outVal && inVal) {
+                decodeFromBase64();
+                outVal = document.getElementById('base64OutputBox')?.value.trim() || '';
+            }
+            if (/^https?:\/\//i.test(outVal)) return outVal;
+            if (/^https?:\/\//i.test(inVal)) return inVal;
+            return '';
+        }
+
+        function sendDecodedToTester() {
+            const url = resolveDecodedStreamUrl();
+            if (!url) {
+                showToast('Primero decodifica o pega un enlace válido');
+                return;
+            }
+            testStreamInMonitor({ title: 'Canal Base64 DNPlus', url, status: 'unknown' });
+            showToast('Enviado al Probador de Señal M3U8');
+        }
+
+        function addDecodedToStudioList() {
+            const url = resolveDecodedStreamUrl();
+            if (!url) {
+                showToast('Primero decodifica o pega un enlace válido');
+                return;
+            }
+            myPlaylist.unshift({
+                title: 'Canal Base64 DNPlus',
+                group: 'TV en Vivo',
+                url
+            });
+            saveAndRenderPlaylist();
+            showToast('Enlace agregado a tu lista #EXTM3U');
         }
 
         function updateAccountLink() {
